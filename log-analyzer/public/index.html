@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Log Analyzer</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Log Analyzer</h1>
+<p>Finds signs of attacks in Apache or Nginx access logs. Your log stays in this browser. Only analyse logs you own or are authorised to review.</p>
+<label for="file">Log file (up to 5 MB)</label>
+<input type="file" id="file" accept=".log,.txt">
+<label for="log">Or paste log lines</label>
+<textarea id="log" rows="10" spellcheck="false"></textarea>
+<p><button id="run">Analyze</button> <button id="load">Try sample data</button></p>
+<section id="results" hidden aria-live="polite">
+<p id="summary"></p>
+<div class="scroll"><table>
+<thead><tr><th>Severity</th><th>Finding</th><th>Source IP</th><th>Count</th><th>Evidence</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+</section>
+</main>
+<script src="analyzer.js"></script><script src="app.js"></script>
+</body>
+</html>
