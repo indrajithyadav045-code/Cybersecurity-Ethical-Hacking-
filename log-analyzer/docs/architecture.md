@@ -20,6 +20,7 @@
 | Malicious log text runs as script | Output uses textContent; CSP allows only same-origin scripts |
 | Log data leaves the device | No upload code; CSP `connect-src 'none'` |
 | Page framed by another site | CSP `frame-ancestors 'none'` |
+| Spreadsheet formula in exported CSV | Cells are quoted and leading formula characters neutralised |
 | Huge input freezes the page | 5 MB file limit; lines over 4000 characters skipped |
 
 ## Limitations

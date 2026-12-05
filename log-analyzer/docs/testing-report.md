@@ -2,8 +2,9 @@
 Run in an AI sandbox on 5 December 2026. Rerun before submitting.
 
 - Unit tests: 11 passed, 0 failed (output below).
-- Browser test (headless Chromium, local server with the same headers as `vercel.json`): the sample gave 11 lines analysed, 4 IP addresses, 6 findings, no console errors and no script dialogs.
-- Not tested: large real-world logs, other browsers, mobile devices.
+- Browser test (headless Chromium, local server with the same headers as `vercel.json`): the sample gave 6 findings at 1200px and 375px widths with no horizontal overflow; the Medium filter showed 2; CSV export had a header and 6 rows; unreadable input showed a message; no console errors or script dialogs.
+- Drag and drop was not tested automatically.
+- Not tested: large real-world logs, other browsers, real mobile devices.
 - All test data is fictional and uses documentation IP ranges.
 
 ```

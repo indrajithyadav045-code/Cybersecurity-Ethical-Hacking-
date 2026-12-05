@@ -6,19 +6,31 @@
 </head>
 <body>
 <main>
-<h1>Log Analyzer</h1>
-<p>Finds signs of attacks in Apache or Nginx access logs. Your log stays in this browser. Only analyse logs you own or are authorised to review.</p>
-<label for="file">Log file (up to 5 MB)</label>
-<input type="file" id="file" accept=".log,.txt">
-<label for="log">Or paste log lines</label>
-<textarea id="log" rows="10" spellcheck="false"></textarea>
-<p><button id="run">Analyze</button> <button id="load">Try sample data</button></p>
-<section id="results" hidden aria-live="polite">
-<p id="summary"></p>
-<div class="scroll"><table>
-<thead><tr><th>Severity</th><th>Finding</th><th>Source IP</th><th>Count</th><th>Evidence</th></tr></thead>
-<tbody id="rows"></tbody>
-</table></div>
+<header><h1>Log Analyzer</h1><span class="badge">● Runs only in your browser</span></header>
+<p class="muted">Find signs of attacks in Apache or Nginx access logs. Only analyse logs you own or are authorised to review.</p>
+<div id="drop">
+  <h2>Drop a log file here</h2>
+  <p class="muted">.log or .txt, up to 5 MB</p>
+  <div class="row">
+    <label class="btn primary">Choose file<input type="file" id="file" accept=".log,.txt" class="sr"></label>
+    <button id="load" class="btn">Try sample data</button>
+  </div>
+  <details id="paste">
+    <summary>Or paste log lines</summary>
+    <textarea id="log" rows="8" spellcheck="false" aria-label="Log lines"></textarea>
+    <button id="run" class="btn primary">Analyze</button>
+  </details>
+</div>
+<p id="status" role="status"></p>
+<section id="results" hidden>
+  <div id="stats"></div>
+  <div class="row" id="filters">
+    <button class="pill" data-f="All" aria-pressed="true">All</button>
+    <button class="pill" data-f="High" aria-pressed="false">High</button>
+    <button class="pill" data-f="Medium" aria-pressed="false">Medium</button>
+    <button class="pill" id="export">Export CSV</button>
+  </div>
+  <div id="list"></div>
 </section>
 </main>
 <script src="analyzer.js"></script><script src="app.js"></script>
