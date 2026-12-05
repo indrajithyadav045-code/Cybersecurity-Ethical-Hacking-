@@ -1,0 +1,16 @@
+
+== vulnerable ==
+0 normal login: 200 logged in | cookie flags: Path=/
+1 SQL injection login: 200 logged in
+2 alice reads bob's note: 200 private note of bob
+3 forged session cookie: 200 private note of bob
+4 script in search: 200 <p>Results for: <script>alert(1)</script></p>
+5 alice reads own note: 200 private note of alice
+
+== fixed ==
+0 normal login: 200 logged in | cookie flags: HttpOnly; SameSite=Strict; Path=/
+1 SQL injection login: 401 login failed
+2 alice reads bob's note: 404 not found
+3 forged session cookie: 401 login required
+4 script in search: 200 <p>Results for: &lt;script&gt;alert(1)&lt;/script&gt;</p>
+5 alice reads own note: 200 private note of alice
